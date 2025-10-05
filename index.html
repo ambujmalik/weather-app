@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Intelligence - Squid Game Theme</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts - Clean modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Leaflet for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- Geometric Background Pattern -->
+    <div class="geometric-background">
+        <div class="pink-gradient-layer"></div>
+        <div class="triangle-pattern"></div>
+        <div class="circle-pattern"></div>
+        <div class="square-pattern"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="brand-section">
+                        <div class="logo-container">
+                            <div class="squid-symbol">
+                                <svg viewBox="0 0 100 100" class="game-icon">
+                                    <!-- Triangle -->
+                                    <polygon points="50,20 30,70 70,70" fill="#FF1744" stroke="#000" stroke-width="2"/>
+                                    <!-- Circle -->
+                                    <circle cx="35" cy="35" r="8" fill="#FF69B4" stroke="#000" stroke-width="2"/>
+                                    <!-- Square -->
+                                    <rect x="57" y="27" width="16" height="16" fill="#FF1744" stroke="#000" stroke-width="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="brand-text">
+                            <h1 class="app-title">Weather Game</h1>
+                            <span class="app-subtitle">Forecast Challenge System</span>
+                        </div>
+                    </div>
+                    
+                    <div class="search-section">
+                        <div class="search-container">
+                            <div class="search-input-wrapper">
+                                <input type="text" id="citySearch" class="search-input" placeholder="Enter location..." list="cities-list">
+                                <datalist id="cities-list"></datalist>
+                                <button id="searchBtn" class="btn btn-primary search-btn">
+                                    <svg viewBox="0 0 24 24" class="search-icon">
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <path d="M21 21l-4.35-4.35"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <button id="locationBtn" class="btn btn-secondary location-btn" title="Use current location">
+                                <svg viewBox="0 0 24 24" class="location-icon">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Current Weather Game Board -->
+                <section class="weather-game-board game-card">
+                    <div class="game-header">
+                        <div class="game-title">
+                            <h2 id="currentLocation">Seoul, South Korea</h2>
+                            <p id="currentTime" class="game-time"></p>
+                        </div>
+                        <button id="unitToggle" class="btn btn-ghost unit-toggle">°C ⟷ °F</button>
+                    </div>
+                    
+                    <div class="game-content">
+                        <div class="weather-main">
+                            <div class="weather-display-section">
+                                <div class="weather-icon-container">
+                                    <div class="icon-frame">
+                                        <img id="weatherIcon" src="https://openweathermap.org/img/wn/02d@4x.png" alt="Weather Icon" class="weather-icon-large">
+                                        <div class="icon-border"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="temperature-section">
+                                <h1 id="currentTemp" class="temperature-display">32°C</h1>
+                                <p id="weatherCondition" class="weather-condition">Partly Cloudy</p>
+                                <p id="feelsLike" class="feels-like">Feels like 35°C</p>
+                            </div>
+                        </div>
+
+                        <!-- Weather Stats Grid -->
+                        <div class="weather-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon">💧</div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Humidity</span>
+                                    <span id="humidity" class="stat-value">65%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-item">
+                                <div class="stat-icon">💨</div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Wind</span>
+                                    <span id="windSpeed" class="stat-value">12 km/h NW</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-item">
+                                <div class="stat-icon">👁️</div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Visibility</span>
+                                    <span id="visibility" class="stat-value">10 km</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-item">
+                                <div class="stat-icon">🌡️</div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Pressure</span>
+                                    <span id="pressure" class="stat-value">1013 hPa</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-item">
+                                <div class="stat-icon">☀️</div>
+                                <div class="stat-data">
+                                    <span class="stat-label">UV Index</span>
+                                    <span id="uvIndex" class="stat-value uv-moderate">6</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Game Navigation -->
+                <nav class="game-navigation">
+                    <button class="game-tab active" data-tab="current">
+                        <span class="tab-number">1</span>
+                        <span class="tab-label">Current</span>
+                    </button>
+                    <button class="game-tab" data-tab="hourly">
+                        <span class="tab-number">2</span>
+                        <span class="tab-label">Hourly</span>
+                    </button>
+                    <button class="game-tab" data-tab="daily">
+                        <span class="tab-number">3</span>
+                        <span class="tab-label">Daily</span>
+                    </button>
+                    <button class="game-tab" data-tab="map">
+                        <span class="tab-number">4</span>
+                        <span class="tab-label">Map</span>
+                    </button>
+                    <button class="game-tab" data-tab="alerts">
+                        <span class="tab-number">5</span>
+                        <span class="tab-label">Alerts</span>
+                    </button>
+                </nav>
+
+                <!-- Game Content Sections -->
+                <div class="game-content-area">
+                    <!-- Hourly Forecast -->
+                    <section id="hourly-tab" class="game-pane">
+                        <div class="game-card">
+                            <div class="game-header">
+                                <h3>24-Hour Challenge</h3>
+                            </div>
+                            <div class="game-content">
+                                <div class="forecast-scroll">
+                                    <div id="hourlyForecast" class="hourly-forecast"></div>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="hourlyChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Daily Forecast -->
+                    <section id="daily-tab" class="game-pane">
+                        <div class="game-card">
+                            <div class="game-header">
+                                <h3>Weekly Tournament</h3>
+                            </div>
+                            <div class="game-content">
+                                <div id="dailyForecast" class="daily-forecast"></div>
+                                <div class="chart-container">
+                                    <canvas id="dailyChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Weather Map -->
+                    <section id="map-tab" class="game-pane">
+                        <div class="game-card">
+                            <div class="game-header">
+                                <h3>Global Weather Arena</h3>
+                                <div class="map-controls">
+                                    <button class="btn btn-ghost map-layer-btn" data-layer="clouds">
+                                        <span class="layer-icon">☁️</span>
+                                        <span>Clouds</span>
+                                    </button>
+                                    <button class="btn btn-ghost map-layer-btn" data-layer="precipitation">
+                                        <span class="layer-icon">🌧️</span>
+                                        <span>Rain</span>
+                                    </button>
+                                    <button class="btn btn-ghost map-layer-btn" data-layer="temp">
+                                        <span class="layer-icon">🌡️</span>
+                                        <span>Temperature</span>
+                                    </button>
+                                    <button class="btn btn-ghost map-layer-btn" data-layer="wind">
+                                        <span class="layer-icon">💨</span>
+                                        <span>Wind</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="game-content">
+                                <div id="weatherMap" class="weather-map"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Weather Alerts -->
+                    <section id="alerts-tab" class="game-pane">
+                        <div class="game-card">
+                            <div class="game-header">
+                                <h3>Weather Announcements</h3>
+                            </div>
+                            <div class="game-content">
+                                <div id="weatherAlerts" class="weather-alerts"></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Screen -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="game-loader">
+                    <div class="loading-shapes">
+                        <div class="loading-triangle"></div>
+                        <div class="loading-circle"></div>
+                        <div class="loading-square"></div>
+                    </div>
+                </div>
+                <p class="loading-text">Loading weather data...</p>
+            </div>
+        </div>
+
+        <!-- Error Modal -->
+        <div id="errorModal" class="error-modal hidden">
+            <div class="error-content game-card">
+                <div class="game-header">
+                    <h3>⚠️ System Error</h3>
+                </div>
+                <div class="game-content">
+                    <p id="errorMessage">Unable to connect to weather services. Please try again.</p>
+                    <div class="error-actions">
+                        <button id="retryBtn" class="btn btn-primary">Try Again</button>
+                        <button id="closeErrorBtn" class="btn btn-ghost">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
